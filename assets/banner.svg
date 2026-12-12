@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070A12"/>
+      <stop offset="0.55" stop-color="#0E1424"/>
+      <stop offset="1" stop-color="#1A0B12"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9FF3FF"/>
+      <stop offset="0.5" stop-color="#F4F1FF"/>
+      <stop offset="1" stop-color="#FF6B8B"/>
+    </linearGradient>
+    <linearGradient id="waveA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5BE7FF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#5BE7FF" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FF9EC7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="waveB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C2183F" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#E5314F" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#C2183F" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glowL" cx="0.15" cy="0.4" r="0.45">
+      <stop offset="0" stop-color="#3FD7F2" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#3FD7F2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR" cx="0.88" cy="0.65" r="0.45">
+      <stop offset="0" stop-color="#D21E46" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#D21E46" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .t { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .w1 { animation: drift 9s linear infinite; }
+      .w2 { animation: drift 13s linear infinite reverse; }
+      .p { animation: twinkle 3.2s ease-in-out infinite; }
+      .p2 { animation: twinkle 4.4s ease-in-out infinite 1.1s; }
+      .p3 { animation: twinkle 2.6s ease-in-out infinite 0.6s; }
+      .ring { animation: spin 40s linear infinite; transform-origin: 500px 150px; }
+      .ring2 { animation: spin 60s linear infinite reverse; transform-origin: 500px 150px; }
+      .sub { animation: fade 4s ease-in-out infinite; }
+      @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-500px); } }
+      @keyframes twinkle { 0%,100% { opacity: .15; } 50% { opacity: 1; } }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes fade { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+
+  <rect width="1000" height="300" rx="18" fill="url(#bg)"/>
+  <rect width="1000" height="300" rx="18" fill="url(#glowL)"/>
+  <rect width="1000" height="300" rx="18" fill="url(#glowR)"/>
+
+  <!-- resonance rings -->
+  <g class="ring" fill="none" stroke="#9FF3FF" stroke-opacity="0.12">
+    <circle cx="500" cy="150" r="128" stroke-dasharray="2 10"/>
+    <circle cx="500" cy="150" r="170" stroke-dasharray="40 14 4 14"/>
+  </g>
+  <g class="ring2" fill="none" stroke="#FF6B8B" stroke-opacity="0.12">
+    <circle cx="500" cy="150" r="148" stroke-dasharray="1 7"/>
+  </g>
+
+  <!-- frequency waves -->
+  <clipPath id="clip"><rect width="1000" height="300" rx="18"/></clipPath>
+  <g clip-path="url(#clip)">
+    <g class="w1">
+      <path d="M0 235 Q 62.5 205 125 235 T 250 235 T 375 235 T 500 235 T 625 235 T 750 235 T 875 235 T 1000 235 T 1125 235 T 1250 235 T 1375 235 T 1500 235" fill="none" stroke="url(#waveA)" stroke-width="2"/>
+    </g>
+    <g class="w2">
+      <path d="M0 250 Q 50 270 100 250 T 200 250 T 300 250 T 400 250 T 500 250 T 600 250 T 700 250 T 800 250 T 900 250 T 1000 250 T 1100 250 T 1200 250 T 1300 250 T 1400 250 T 1500 250" fill="none" stroke="url(#waveB)" stroke-width="1.6"/>
+    </g>
+  </g>
+
+  <!-- particles -->
+  <g fill="#BFF8FF">
+    <circle class="p" cx="90" cy="60" r="1.8"/>
+    <circle class="p2" cx="180" cy="120" r="1.2"/>
+    <circle class="p3" cx="260" cy="48" r="1.5"/>
+    <circle class="p2" cx="330" cy="200" r="1.1"/>
+    <circle class="p" cx="140" cy="190" r="1.4"/>
+  </g>
+  <g fill="#FF9CB0">
+    <circle class="p3" cx="720" cy="70" r="1.5"/>
+    <circle class="p" cx="820" cy="140" r="1.2"/>
+    <circle class="p2" cx="910" cy="60" r="1.8"/>
+    <circle class="p" cx="660" cy="205" r="1.1"/>
+    <circle class="p3" cx="880" cy="215" r="1.4"/>
+  </g>
+
+  <!-- corner frame marks -->
+  <g stroke="#9FF3FF" stroke-opacity="0.5" stroke-width="1.5" fill="none">
+    <path d="M24 52 V24 H52"/>
+    <path d="M976 248 V276 H948" stroke="#FF6B8B"/>
+  </g>
+
+  <text class="t" x="500" y="84" text-anchor="middle" font-size="13" letter-spacing="6" fill="#9FC9D6">✦ RESONATOR FREQUENCY DETECTED ✦</text>
+  <text class="t" x="500" y="150" text-anchor="middle" font-size="64" font-weight="700" letter-spacing="4" fill="url(#title)">NerruQuinn</text>
+  <text class="t sub" x="500" y="186" text-anchor="middle" font-size="16" letter-spacing="2" fill="#D8E4F0">fullstack dev  ·  AI tinkerer  ·  Roblox system builder</text>
+  <text class="t" x="500" y="212" text-anchor="middle" font-size="12" letter-spacing="3" fill="#7E8AA3">JINZHOU · INDONESIA REGION</text>
+</svg>
